@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symphony - Premium Music Player</title>
+    <meta name="description"
+        content="A high-end, glassmorphism-inspired music player built with HTML, CSS, and Vanilla JavaScript.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-glow"></div>
+
+    <div class="player-container">
+        <!-- Album Art -->
+        <div class="album-art-wrapper" id="album-wrapper">
+            <img src="https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?q=80&w=2070&auto=format&fit=crop"
+                alt="Album Art" id="album-art">
+        </div>
+
+        <!-- Song Details -->
+        <div class="song-info">
+            <h1 class="song-title" id="song-title">Stay With Me</h1>
+            <p class="artist-name" id="artist-name">Ethereal Waves</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar-wrapper" id="progress-wrapper">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="time-info">
+                <span id="current-time">0:00</span>
+                <span id="duration">0:00</span>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="control-btn" id="shuffle-btn" title="Shuffle">
+                <i data-lucide="shuffle"></i>
+            </button>
+            <button class="control-btn" id="prev-btn" title="Previous">
+                <i data-lucide="skip-back"></i>
+            </button>
+            <button class="control-btn play-pause-btn" id="play-pause-btn" title="Play">
+                <i data-lucide="play" id="play-icon"></i>
+            </button>
+            <button class="control-btn" id="next-btn" title="Next">
+                <i data-lucide="skip-forward"></i>
+            </button>
+            <button class="control-btn" id="repeat-btn" title="Repeat">
+                <i data-lucide="repeat"></i>
+            </button>
+        </div>
+
+        <!-- Volume -->
+        <div class="volume-container">
+            <i data-lucide="volume-2" size="18" style="color: var(--text-dim)"></i>
+            <div class="volume-slider-wrapper" id="volume-wrapper">
+                <div class="volume-slider" id="volume-slider"></div>
+            </div>
+        </div>
+
+        <!-- Playlist Toggle -->
+        <div class="playlist-toggle" id="playlist-toggle">
+            Show Playlist
+        </div>
+
+        <!-- Playlist Panel -->
+        <div class="playlist-panel" id="playlist-panel">
+            <div class="playlist-header">
+                <span class="playlist-title">Up Next</span>
+                <i data-lucide="x" class="close-playlist" id="close-playlist"></i>
+            </div>
+            <ul class="song-list" id="song-list">
+                <!-- Songs will be injected by JavaScript -->
+            </ul>
+        </div>
+    </div>
+
+    <!-- Hidden audio element -->
+    <audio id="audio-element"></audio>
+
+    <script src="script.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
